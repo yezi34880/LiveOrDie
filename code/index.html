@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生死 · 时间流逝</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+
+    <!-- 标签切换 + 设置：全页只有一组 -->
+    <div class="tabs" role="tablist" aria-label="时间视图">
+      <button type="button" id="tabNow" class="tab on" role="tab" aria-selected="true">至今</button>
+      <button type="button" id="tabRem" class="tab" role="tab" aria-selected="false">往后</button>
+    </div>
+    <button type="button" id="btnSettings" class="gear">设置</button>
+
+    <!-- ===== 标签页「至今」 ===== -->
+    <section class="pg" id="pgNow" role="tabpanel" aria-labelledby="tabNow">
+      <h1 class="title">你已经来到这个世界</h1>
+      <div class="zone">
+        <div class="r1"><b id="nDays">-----</b><em>天</em></div>
+        <div class="row row2">
+          <span class="u"><b id="nHours">--</b><em>时</em></span><s>:</s>
+          <span class="u"><b id="nMin">--</b><em>分</em></span><s>:</s>
+          <span class="u"><b id="nSec">--</b><em>秒</em></span><s>.</s>
+          <span class="u"><b id="nMs">---</b><em>毫秒</em></span>
+        </div>
+      </div>
+      <div class="eq" id="nEq"></div>
+      <div class="bar"><i id="nFill"></i></div>
+    </section>
+
+    <!-- ===== 标签页「往后」 ===== -->
+    <section class="pg rem" id="pgRem" role="tabpanel" aria-labelledby="tabRem" hidden>
+      <h1 class="title"><span class="nb">距离 <b id="rDate">---- 年 -- 月 -- 日</b></span><wbr><span class="nb">（<span id="rAge">--</span> 岁）还剩</span></h1>
+      <div class="zone">
+        <div class="r1"><b id="rDays">-----</b><em>天</em></div>
+        <div class="row row2">
+          <span class="u"><b id="rHours">--</b><em>时</em></span><s>:</s>
+          <span class="u"><b id="rMin">--</b><em>分</em></span><s>:</s>
+          <span class="u"><b id="rSec">--</b><em>秒</em></span>
+        </div>
+      </div>
+      <div class="eq" id="rEq"></div>
+      <div class="bar"><i id="rFill"></i></div>
+    </section>
+
+    <!-- ===== 设置弹窗 ===== -->
+    <div class="mask" id="mask" hidden>
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+        <h3 id="dlgTitle">设置</h3>
+        <p class="hint">两个日期只保存在你自己的浏览器里，不会上传。</p>
+
+        <div class="fld">
+          <label for="inBirth">出生日期</label>
+          <input type="date" id="inBirth">
+        </div>
+
+        <div class="fld">
+          <label for="inDeath">死亡时间</label>
+          <input type="date" id="inDeath">
+          <div class="quick" id="quick">
+            <button type="button" data-age="60">60 岁</button>
+            <button type="button" data-age="70">70 岁</button>
+            <button type="button" data-age="80">80 岁</button>
+            <button type="button" data-age="90">90 岁</button>
+            <button type="button" data-age="100">100 岁</button>
+          </div>
+          <div class="sub" id="ageHint"></div>
+        </div>
+
+        <div class="sub err" id="err"></div>
+
+        <div class="acts">
+          <button type="button" class="cancel" id="btnCancel">取消</button>
+          <button type="button" class="save" id="btnSave">保存</button>
+        </div>
+        <p class="note">死亡时间默认按 90 岁计算，即 90 岁生日当天。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="life.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

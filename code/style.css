@@ -1,0 +1,97 @@
+/* ===== 生死 · 时间流逝 ===== */
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b0f; }
+
+button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+
+/* ===== 全屏舞台：铺满整个浏览器窗口，cq 单位都相对它 ===== */
+.stage {
+  --bg: #0b0b0f; --num: #fff; --lab: #8a8a93; --title: #a0a0a8; --sep: #4a4a52; --pill: #17171c; --track: #26262c;
+  position: fixed; inset: 0; overflow: hidden; background: #0b0b0f; color: #fff; container-type: size;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage * { box-sizing: border-box; }
+/* 在「往后」标签页时，标签和「设置」跟着变红 */
+.stage.rem { --num: #ff2d3f; }
+
+/* ===== 页面：排法 A（两行 · 天数为王）+ 配色 A（深色沉浸） ===== */
+.pg { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--num); line-height: 1; }
+.pg.rem { --num: #ff2d3f; --sep: #5c1a22; --title: #c9707a; }
+.pg[hidden] { display: none; }
+/* 数字和分隔符：字体 B（Bahnschrift 窄体），不支持时依次降级 */
+.pg b, .pg s { font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0; }
+.pg em { font-style: normal; color: var(--lab); letter-spacing: .12em; }
+.pg s { text-decoration: none; color: var(--sep); }
+
+/* ===== 标签切换 + 设置 ===== */
+/* z-index：标签和「设置」排在页面之前，要压在页面背景上面 */
+.tabs { position: absolute; z-index: 2; top: 3.5vh; top: 3.5cqh; left: 50%; transform: translateX(-50%); display: flex;
+        gap: .5vw; gap: .5cqw; padding: .5vh; padding: .5cqh; background: var(--pill); border-radius: 99px; line-height: 1; }
+.tab { font-size: 3.4vh; font-size: 3.4cqh; line-height: 1; padding: .9vh 2.4vw; padding: .9cqh 2.4cqw; border-radius: 99px;
+       color: var(--lab); white-space: nowrap; user-select: none; }
+.tab.on { background: var(--num); color: var(--bg); font-weight: 700; }
+.gear { position: absolute; z-index: 2; top: 4.9vh; top: 4.9cqh; right: 3vw; right: 3cqw; font-size: 3.2vh; font-size: 3.2cqh;
+        line-height: 1; color: var(--lab); letter-spacing: .1em; user-select: none; }
+.gear:hover { color: var(--num); }
+
+/* ===== 标题 ===== */
+.title { position: absolute; left: 0; right: 0; top: 13vh; top: 13cqh; margin: 0; padding: 0 2vw; padding: 0 2cqw;
+         text-align: center; font-size: 3.3vh; font-size: 3.3cqh; font-weight: 400; line-height: 1; color: var(--title);
+         letter-spacing: .3em; white-space: normal; }
+.title b { color: var(--num); }
+/* 标题里的两段各自不拆行，只在两段之间允许换行（窄屏用） */
+.nb { white-space: nowrap; }
+.rem .title { letter-spacing: .18em; }
+
+/* ===== 数字区：从 19% 起、高 60%、水平居中 ===== */
+.zone { position: absolute; left: 0; right: 0; top: 19vh; top: 19cqh; height: 60vh; height: 60cqh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.r1 { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.r1 b, .u b { display: block; line-height: 1; }
+.r1 em { margin-top: .8vh; margin-top: .8cqh; font-size: 3.6vh; font-size: 3.6cqh; line-height: 1; }
+.row { display: flex; align-items: flex-start; justify-content: center; gap: 1.4vw; gap: 1.4cqw;
+       margin-top: 1.4vh; margin-top: 1.4cqh; white-space: nowrap; }
+.row s { line-height: 1; }
+.u { display: flex; flex-direction: column; align-items: center; }
+.u em { margin-top: .7vh; margin-top: .7cqh; font-size: 3.6vh; font-size: 3.6cqh; line-height: 1; }
+.pg .r1 b { font-size: min(32vh, 24vw); font-size: min(32cqh, 24cqw); }
+.pg .row2 b, .pg .row2 s { font-size: min(17vh, 10.5vw); font-size: min(17cqh, 10.5cqw); }
+.pg.rem .row2 b, .pg.rem .row2 s { font-size: min(19vh, 12vw); font-size: min(19cqh, 12cqw); }
+
+/* ===== 底部：「≈」行 + 人生进度条 ===== */
+.eq { position: absolute; left: 0; right: 0; top: 85vh; top: 85cqh; text-align: center; font-size: 3.3vh; font-size: 3.3cqh;
+      line-height: 1; color: var(--lab); letter-spacing: .08em; white-space: nowrap; }
+.bar { position: absolute; left: 22vw; left: 22cqw; width: 56vw; width: 56cqw; top: 93vh; top: 93cqh;
+       height: 1.6vh; height: 1.6cqh; background: var(--track); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--num); border-radius: 99px; }
+
+/* ===== 设置弹窗 ===== */
+.mask { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+        background: rgba(0, 0, 0, .66); }
+.mask[hidden] { display: none; }
+.dlg { width: min(440px, 88vw); width: min(440px, 88cqw); max-height: 92vh; max-height: 92cqh; overflow-y: auto;
+       background: #141418; border: 1px solid #2a2a32; border-radius: 16px; padding: 28px; color: #fff; line-height: 1.5;
+       box-shadow: 0 30px 90px rgba(0, 0, 0, .65); }
+.dlg h3 { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
+.hint { font-size: 13px; color: #8a8a93; margin: 0 0 22px; }
+.fld { margin-bottom: 14px; }
+.fld label { display: block; font-size: 13px; color: #a0a0a8; letter-spacing: .08em; margin-bottom: 8px; }
+.fld input { width: 100%; font-family: inherit; font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1.4;
+             color: #fff; background: #1c1c22; border: 1px solid #33333c; border-radius: 10px; padding: 10px 12px;
+             outline: none; color-scheme: dark; }
+.fld input:focus { border-color: #fff; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.quick button { font-size: 13px; line-height: 1; color: #a0a0a8; background: #1c1c22; border: 1px solid #33333c;
+                border-radius: 99px; padding: 8px 14px; font-variant-numeric: tabular-nums; }
+.quick button:hover { color: #fff; border-color: #8a8a93; }
+.quick button.on { background: #ff2d3f; border-color: #ff2d3f; color: #0b0b0f; font-weight: 700; }
+.sub { font-size: 12px; line-height: 1.5; margin-top: 8px; min-height: 1.5em; color: #5c5c66; }
+.sub.err { color: #ff2d3f; margin-top: 0; }
+.acts { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.acts button { font-size: 15px; line-height: 1; border-radius: 10px; padding: 12px 22px; }
+.acts .cancel { background: transparent; color: #a0a0a8; border: 1px solid #33333c; }
+.acts .cancel:hover { color: #fff; border-color: #8a8a93; }
+.acts .save { background: #fff; color: #0b0b0f; border: 1px solid #fff; font-weight: 700; }
+.note { font-size: 12px; color: #5c5c66; text-align: center; margin: 16px 0 0; }
